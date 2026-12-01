@@ -15,9 +15,9 @@ import { resolve } from "node:path";
 
 const FRAGMENTS: readonly string[] = [
   "I'm sorry I knocked your coffee onto the keyboard, ",
-  "but the mug was squatting in my sunbeam, ",
+  "but the mug was blocking my sunbeam, ",
   "the keys were filthy, ",
-  "and the look on your face when the spacebar drowned ",
+  "and your face when the spacebar drowned ",
   "was worth every drop.",
 ];
 
@@ -26,10 +26,16 @@ function assemble(fragments: readonly string[]): string {
 }
 
 function checkEntry(text: string): void {
+  // Count Unicode code points, not UTF-16 code units, so an emoji or
+  // accented character costs one slot against the grader's 1-200 gate
+  // instead of two. The gate is the make.fun rule for this bounty:
+  // exactly one sentence, 1-200 characters, no trailing newline.
   const chars = Array.from(text);
   const problems: string[] = [];
   if (chars.length < 1 || chars.length > 200) {
-    problems.push(`length ${chars.length} is outside 1-200`);
+    problems.push(
+      `entry is ${chars.length} chars, outside the 1-200 char gate`,
+    );
   }
   if (text.trim().length === 0) {
     problems.push("entry is blank");
